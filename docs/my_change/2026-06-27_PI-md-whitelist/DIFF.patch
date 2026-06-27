@@ -1,0 +1,21 @@
+ 
+ function loadContextFileFromDir(dir: string): { path: string; content: string } | null {
+-	const candidates = ["AGENTS.md", "AGENTS.MD", "CLAUDE.md", "CLAUDE.MD"];
++	const candidates = ["PI.md", "PI.MD"];
+ 	for (const filename of candidates) {
+ 		const filePath = join(dir, filename);
+ 		if (existsSync(filePath)) {
+---
+ }
+ 
+-const COMPACT_RESOURCE_FILE_NAMES = new Set(["AGENTS.md", "AGENTS.MD", "CLAUDE.md", "CLAUDE.MD"]);
++const COMPACT_RESOURCE_FILE_NAMES = new Set(["PI.md", "PI.MD"]);
+ 
+ /**
+---
+   --theme <path>                 Load a theme file or directory (can be used multiple times)
+   --no-themes                    Disable theme discovery and loading
+-  --no-context-files, -nc        Disable AGENTS.md and CLAUDE.md discovery and loading
++  --no-context-files, -nc        Disable PI.md discovery and loading
+   --export <file>                Export session file to HTML and exit
+   --list-models [search]         List available models (with optional fuzzy search)
